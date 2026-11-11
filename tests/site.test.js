@@ -105,6 +105,18 @@ test('homepage app mosaic does not repeat apps', () => {
   assert.equal(slugs.filter((slug) => slug === 'ascendant-path').length, 1);
 });
 
+test('Ascendant Path links to its available Android listing', () => {
+  const app = apps.find(({ slug }) => slug === 'ascendant-path');
+  const product = files.get(path.join('apps', 'ascendant-path', 'index.html'));
+  assert.ok(app);
+  assert.equal(app.comingSoon, false);
+  assert.deepEqual(app.platforms, ['Android']);
+  assert.equal(app.googlePlay, 'https://play.google.com/store/apps/details?id=com.mishmash.pkap');
+  assert.ok(product.includes(app.googlePlay));
+  assert.match(product, /Available on Google Play/);
+  assert.match(product, /Download Ascendant Path on Google Play for Android/);
+});
+
 test('every page has accessible icon-only social links in the shared footer', () => {
   const expected = [
     ['https://www.instagram.com/mishmash.labs/', 'Instagram'],

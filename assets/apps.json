@@ -288,11 +288,12 @@
     "tagline": "One life is only\nThe beginning.",
     "summary": "Grow every job and skill together, build a lasting legacy through rebirth, and discover realms beyond one lifetime.",
     "description": "Begin with nothing and watch every unlocked job and skill advance together. Build a home, grow through rebirth, and discover new realms in a fantasy idle RPG about the lives and legacy you create.",
-    "platforms": ["Android", "iOS"],
-    "pricing": "Coming soon",
-    "comingSoon": true,
+    "platforms": ["Android"],
+    "pricing": "Free with optional one-time purchase",
+    "comingSoon": false,
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.mishmash.pkap",
     "highlights": ["Every path grows together", "No account required"],
-    "facts": [["Genre", "Idle life RPG"], ["Progress", "All paths at once"], ["Platforms", "Android + iOS"], ["Release", "Coming soon"]],
+    "facts": [["Genre", "Idle life RPG"], ["Progress", "All paths at once"], ["Platforms", "Android"], ["Release", "Available on Google Play"]],
     "features": [
       ["Grow every path together", "All unlocked jobs and skills progress automatically at the same time. Build commoner, military, and magical careers side by side."],
       ["Build a life worth remembering", "Spend your earnings on homes, equipment, and comforts. Balance their benefits against daily upkeep as your estate grows."],
@@ -304,7 +305,7 @@
     "steps": [["Begin at the bottom", "Start your first life and let every unlocked path work together."], ["Shape your journey", "Build skills, find work, and decide how to invest your earnings."], ["Rise again", "Choose when to rebirth and carry a lasting legacy into the next life."]],
     "privacySummary": "Your journey is saved locally, with no game account required. Google Mobile Ads may process ad, device, interaction, and diagnostic data; RevenueCat processes purchase history for purchases and analytics; Google receives online time-check requests. Backups are not encrypted.",
     "faqs": [
-      ["Is Ascendant Path available yet?", "Not yet. The game is planned for Android and iOS, and store links will appear here when it is available."],
+      ["Is Ascendant Path available yet?", "Yes. Download Ascendant Path on Google Play for Android. See the store listing for current availability and pricing."],
       ["How does progress work?", "Every unlocked job and skill advances automatically at the same time. Rebirth resets current progress while remembered levels help you grow faster."],
       ["Can I play offline?", "Core play works offline. Online time checks help verify time away, and ads and purchase features need an internet connection."],
       ["What information does the game use?", "Your journey is stored on your device. The game may send advertising, purchase, or online time-check information to the related services. If you contact support, we receive your email and message, and email providers may process them. Read the full privacy policy for details."]
