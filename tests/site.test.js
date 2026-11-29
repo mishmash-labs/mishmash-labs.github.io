@@ -105,16 +105,25 @@ test('homepage app mosaic does not repeat apps', () => {
   assert.equal(slugs.filter((slug) => slug === 'ascendant-path').length, 1);
 });
 
-test('Ascendant Path links to its available Android listing', () => {
-  const app = apps.find(({ slug }) => slug === 'ascendant-path');
-  const product = files.get(path.join('apps', 'ascendant-path', 'index.html'));
-  assert.ok(app);
-  assert.equal(app.comingSoon, false);
-  assert.deepEqual(app.platforms, ['Android']);
-  assert.equal(app.googlePlay, 'https://play.google.com/store/apps/details?id=com.mishmash.pkap');
-  assert.ok(product.includes(app.googlePlay));
-  assert.match(product, /Available on Google Play/);
-  assert.match(product, /Download Ascendant Path on Google Play for Android/);
+test('Explore Lahore and Ascendant Path link to their available iOS listings', () => {
+  const listings = [
+    ['explore-lahore', 'https://apps.apple.com/pk/app/explore-lahore-city-guide/id6807859042'],
+    ['ascendant-path', 'https://apps.apple.com/pk/app/progress-knight-ascendant-path/id6833315105']
+  ];
+  for (const [slug, appStore] of listings) {
+    const app = apps.find((candidate) => candidate.slug === slug);
+    const product = files.get(path.join('apps', slug, 'index.html'));
+    assert.ok(app);
+    assert.notEqual(app.comingSoon, true);
+    assert.deepEqual(app.platforms, ['Android', 'iOS']);
+    assert.equal(app.appStore, appStore);
+    assert.ok(product.includes(app.appStore));
+    assert.match(product, /App Store<\/span>/);
+  }
+  const ascendant = files.get(path.join('apps', 'ascendant-path', 'index.html'));
+  assert.equal(apps.find(({ slug }) => slug === 'ascendant-path').googlePlay, 'https://play.google.com/store/apps/details?id=com.mishmash.pkap');
+  assert.match(ascendant, /Available on Google Play and the App Store/);
+  assert.match(ascendant, /Download Ascendant Path on Google Play or the App Store/);
 });
 
 test('every page has accessible icon-only social links in the shared footer', () => {

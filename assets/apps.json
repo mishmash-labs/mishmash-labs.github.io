@@ -199,9 +199,10 @@
     "tagline": "Same city.\nNew discoveries.",
     "summary": "Find your next favorite corner of Lahore, then turn a few good ideas into a great day out.",
     "description": "A local-first guide for curious days in Lahore. Browse curated places and themed collections, save your favorites, and build an itinerary that moves from morning plans to evening discoveries.",
-    "platforms": ["Android"],
+    "platforms": ["Android", "iOS"],
     "pricing": "Free, with ads",
     "googlePlay": "https://play.google.com/store/apps/details?id=com.mishmash.explorelahore",
+    "appStore": "https://apps.apple.com/pk/app/explore-lahore-city-guide/id6807859042",
     "highlights": ["Curated places", "Itinerary planner", "No account"],
     "facts": [["Made for", "Lahore"], ["Planning", "Shareable itineraries"], ["Saved places", "Stored locally"], ["Price", "Free, with ads"]],
     "features": [
@@ -213,7 +214,7 @@
       ["Useful details, close by", "Find maps, websites, social links, and seasonal tips. External links open services with their own privacy practices."]
     ],
     "steps": [["Find some inspiration", "Browse collections or search for a place."], ["Make it a plan", "Save favorites and arrange your itinerary."], ["Go explore", "Open a map, share your plan, and keep your visit history."]],
-    "privacySummary": "Favorites, itineraries, and visit history are stored locally, with no GPS permission. Google services handle ads, consent and font downloads. The app can fetch guide updates from GitHub Pages and Android app updates through Google Play. App stores handle optional reviews.",
+    "privacySummary": "Favorites, itineraries, and visit history are stored locally, with no GPS permission. Google services handle ads, consent and font downloads. The app can fetch guide updates from GitHub Pages and app updates through Google Play or the App Store. App stores handle optional reviews.",
     "faqs": [
       ["Do I need an account or GPS access?", "No. An account is not required, and Explore Lahore does not request runtime device-location permission. Map links open a third-party service."],
       ["Can I use the guide offline?", "Core place data ships with the app and your saved plans are local. Ads, font downloads, external websites, maps, and automatic guide-data refreshes need a connection."],
@@ -288,12 +289,13 @@
     "tagline": "One life is only\nThe beginning.",
     "summary": "Grow every job and skill together, build a lasting legacy through rebirth, and discover realms beyond one lifetime.",
     "description": "Begin with nothing and watch every unlocked job and skill advance together. Build a home, grow through rebirth, and discover new realms in a fantasy idle RPG about the lives and legacy you create.",
-    "platforms": ["Android"],
+    "platforms": ["Android", "iOS"],
     "pricing": "Free with optional one-time purchase",
     "comingSoon": false,
     "googlePlay": "https://play.google.com/store/apps/details?id=com.mishmash.pkap",
+    "appStore": "https://apps.apple.com/pk/app/progress-knight-ascendant-path/id6833315105",
     "highlights": ["Every path grows together", "No account required"],
-    "facts": [["Genre", "Idle life RPG"], ["Progress", "All paths at once"], ["Platforms", "Android"], ["Release", "Available on Google Play"]],
+    "facts": [["Genre", "Idle life RPG"], ["Progress", "All paths at once"], ["Platforms", "Android + iOS"], ["Release", "Available on Google Play and the App Store"]],
     "features": [
       ["Grow every path together", "All unlocked jobs and skills progress automatically at the same time. Build commoner, military, and magical careers side by side."],
       ["Build a life worth remembering", "Spend your earnings on homes, equipment, and comforts. Balance their benefits against daily upkeep as your estate grows."],
@@ -305,7 +307,7 @@
     "steps": [["Begin at the bottom", "Start your first life and let every unlocked path work together."], ["Shape your journey", "Build skills, find work, and decide how to invest your earnings."], ["Rise again", "Choose when to rebirth and carry a lasting legacy into the next life."]],
     "privacySummary": "Your journey is saved locally, with no game account required. Google Mobile Ads may process ad, device, interaction, and diagnostic data; RevenueCat processes purchase history for purchases and analytics; Google receives online time-check requests. Backups are not encrypted.",
     "faqs": [
-      ["Is Ascendant Path available yet?", "Yes. Download Ascendant Path on Google Play for Android. See the store listing for current availability and pricing."],
+      ["Is Ascendant Path available yet?", "Yes. Download Ascendant Path on Google Play or the App Store. See the store listing for current availability and pricing."],
       ["How does progress work?", "Every unlocked job and skill advances automatically at the same time. Rebirth resets current progress while remembered levels help you grow faster."],
       ["Can I play offline?", "Core play works offline. Online time checks help verify time away, and ads and purchase features need an internet connection."],
       ["What information does the game use?", "Your journey is stored on your device. The game may send advertising, purchase, or online time-check information to the related services. If you contact support, we receive your email and message, and email providers may process them. Read the full privacy policy for details."]
