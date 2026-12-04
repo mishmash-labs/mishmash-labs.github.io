@@ -21,9 +21,10 @@
     "tagline": "Less paperwork.\nMore open road.",
     "summary": "Fuel, charging, maintenance, and mileage. Your vehicle's whole story, in one organized place.",
     "description": "Meet your offline-first garage companion. Autofolio brings fuel logs, EV charging, running costs, vehicle documents, and manual mileage together, so you can spend less time sorting records and more time getting where you want to go.",
-    "platforms": ["Android"],
+    "platforms": ["Android", "iOS"],
     "pricing": "Free + optional lifetime Pro",
     "googlePlay": "https://play.google.com/store/apps/details?id=com.mishmash.autofolio",
+    "appStore": "https://apps.apple.com/pk/app/autofolio-car-fuel-tracker/id6819736354",
     "highlights": ["Offline-first", "No ads", "No account"],
     "facts": [["Tracking", "Fuel + electric"], ["Storage", "On your device"], ["Languages", "7 languages"], ["Pro", "One-time purchase"]],
     "features": [
@@ -110,9 +111,10 @@
     "tagline": "Different units.\nSame simple answer.",
     "summary": "A quick, uncluttered unit converter for the everyday and the surprisingly specific.",
     "description": "From metric and imperial measurements to data and engineering units, Konvertr makes conversions feel effortless. With 25 categories and 421 unit entries bundled for offline use, your next answer is always close.",
-    "platforms": ["Android"],
+    "platforms": ["Android", "iOS"],
     "pricing": "Free",
     "googlePlay": "https://play.google.com/store/apps/details?id=com.mishmash.konvertrfree",
+    "appStore": "https://apps.apple.com/pk/app/konvertr-unit-converter/id6810574816",
     "highlights": ["25 categories", "Offline conversions", "Ad-free"],
     "facts": [["Categories", "25"], ["Unit entries", "421"], ["Connection", "Works offline"], ["Price", "Free"]],
     "features": [

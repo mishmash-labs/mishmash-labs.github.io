@@ -105,8 +105,10 @@ test('homepage app mosaic does not repeat apps', () => {
   assert.equal(slugs.filter((slug) => slug === 'ascendant-path').length, 1);
 });
 
-test('Explore Lahore and Ascendant Path link to their available iOS listings', () => {
+test('Autofolio, Konvertr, Explore Lahore, and Ascendant Path link to their iOS listings', () => {
   const listings = [
+    ['autofolio', 'https://apps.apple.com/pk/app/autofolio-car-fuel-tracker/id6819736354'],
+    ['konvertr', 'https://apps.apple.com/pk/app/konvertr-unit-converter/id6810574816'],
     ['explore-lahore', 'https://apps.apple.com/pk/app/explore-lahore-city-guide/id6807859042'],
     ['ascendant-path', 'https://apps.apple.com/pk/app/progress-knight-ascendant-path/id6833315105']
   ];
