@@ -4,7 +4,7 @@
   --paper: #faf9f6;
   --white: #fffefa;
   --ink: #29342e;
-  --muted: #626b63;
+  --muted: #59615a;
   --line: #dedfd7;
   --lavender: #e8e0f5;
   --mint: #deeee2;
@@ -50,7 +50,7 @@ p { color: var(--muted); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; padding: 14px 23px; border-radius: 10px; font-size: 13px; font-weight: 600; transition: background 180ms ease, transform 180ms ease; }
 .button-dark { background: var(--ink); color: var(--white); }
 .button-dark:hover { background: #445a4b; transform: translateY(-2px); }
-.skip-link { position: fixed; top: -100px; left: 20px; z-index: 100; padding: 12px 20px; background: var(--ink); color: white; border-radius: 8px; }
+.skip-link { position: fixed; top: -100px; left: 20px; z-index: 100; padding: 12px 20px; background: var(--ink); color: var(--paper); border-radius: 8px; }
 .skip-link:focus { top: 12px; }
 
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -727,7 +727,10 @@ body[data-app-theme] .app-page .faq-section details,
 body[data-app-theme] .app-page .faq-section details:first-of-type { border-color: var(--line); }
 body[data-app-theme] .app-page .feature-number {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--ink);
+}
+body[data-app-theme] .app-page .tool-grid > span:nth-child(odd) {
+  background: var(--accent-soft);
 }
 body[data-app-theme] .app-page .getting-started {
   background: var(--white);
