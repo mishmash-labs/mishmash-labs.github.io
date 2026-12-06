@@ -105,6 +105,20 @@ test('homepage app mosaic does not repeat apps', () => {
   assert.equal(slugs.filter((slug) => slug === 'ascendant-path').length, 1);
 });
 
+test('homepage catalog uses uniform cards in the requested order', () => {
+  const home = files.get('index.html');
+  const catalog = home.match(/<div class="app-grid">([\s\S]*?)<\/section>/);
+  assert.ok(catalog);
+  const cards = [...catalog[1].matchAll(/<article class="([^"]*)"[^>]*>[\s\S]*?<h3><a href="apps\/([^/]+)\/index\.html"/g)];
+  assert.equal(cards.length, apps.length);
+  assert.deepEqual(cards.map(([, , slug]) => slug).slice(0, 4), [
+    'ascendant-path', 'vesperwick', 'profpl', 'autofolio'
+  ]);
+  assert.deepEqual(new Set(cards.map(([, , slug]) => slug)), new Set(apps.map((app) => app.slug)));
+  assert.ok(cards.every(([, classes]) => classes.split(' ').length === 2));
+  assert.doesNotMatch(catalog[1], /featured-card|product-visual/);
+});
+
 test('Autofolio, Konvertr, Explore Lahore, and Ascendant Path link to their iOS listings', () => {
   const listings = [
     ['autofolio', 'https://apps.apple.com/pk/app/autofolio-car-fuel-tracker/id6819736354'],
@@ -222,15 +236,17 @@ test('every policy publishes a revision date and a direct privacy contact', () =
 test('Vesperwick has a release-ready listing and privacy policy', () => {
   const app = apps.find(({ slug }) => slug === 'vesperwick');
   assert.ok(app);
-  assert.equal(app.comingSoon, true);
-  assert.equal(app.googlePlay, undefined);
+  assert.equal(app.comingSoon, false);
+  assert.equal(app.googlePlay, 'https://play.google.com/store/apps/details?id=com.mishmash.vesperwick');
   assert.equal(app.appStore, undefined);
+  assert.deepEqual(app.platforms, ['Android']);
   const policySource = fs.readFileSync(path.join(root, 'privacy_policies', app.policy), 'utf8');
   assert.match(policySource, /\*\*Publisher:\*\* Mishmash Labs/);
   assert.match(policySource, /mishmash\.labs@gmail\.com/);
   assert.match(policySource, /not directed to children\s+under 13/);
   assert.doesNotMatch(policySource, /\[(?:Developer or legal entity name|privacy contact email)\]/);
-  assert.match(files.get(path.join('apps', app.slug, 'index.html')), /Coming soon/);
+  assert.match(files.get(path.join('apps', app.slug, 'index.html')), /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mishmash\.vesperwick"/);
+  assert.ok(files.get('index.html').includes(`apps/${app.slug}/index.html`));
   assert.match(files.get(path.join('privacy', app.slug, 'index.html')), /mishmash\.labs@gmail\.com/);
 });
 

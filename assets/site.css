@@ -111,7 +111,7 @@ p { color: var(--muted); }
 .app-filters button:hover { background: #eeeee7; }
 .app-filters button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
 #filter-status { font-size: 11px; white-space: nowrap; }
-.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 18px; }
 .app-card { border-radius: var(--radius); padding: 28px; display: flex; min-width: 0; }
 .card-content { display: flex; flex-direction: column; width: 100%; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 26px; }
@@ -128,20 +128,6 @@ p { color: var(--muted); }
 .card-bottom { border-top: 1px solid #29342e26; padding-top: 17px; margin-top: auto; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 .card-bottom .text-link { font-size: 11px; gap: 6px; }
 .card-bottom > span { font-size: 9px; color: var(--muted); white-space: nowrap; }
-.featured-card { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 65px; padding: 35px 42px; }
-.featured-card .card-top { margin-bottom: 17px; justify-content: flex-start; gap: 16px; }
-.featured-card h3 { font-size: 36px; }
-.featured-card h3 .icon { display: none; }
-.featured-card p { font-size: 14px; }
-.featured-card .card-tags { margin-block: 18px 24px; }
-.featured-card .card-bottom { max-width: 400px; }
-.featured-card .product-visual { padding: 16px 24px 11px; border-radius: 18px; background: #fffefa70; }
-.featured-card .visual-label { display: none; }
-.featured-card .preview-board { padding: 18px; }
-.featured-card .vehicle-art { height: 105px; }
-.featured-card .preview-tiles { gap: 5px; }
-.featured-card .preview-tiles span { font-size: 9px; }
-.featured-card .preview-caption { font-size: 8px; text-align: center; margin-top: 8px; }
 .studio-section { margin-top: 100px; border-block: 1px solid var(--line); padding-block: 80px; }
 .studio-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 90px; align-items: center; }
 .studio-art { min-height: 380px; border-radius: var(--radius); position: relative; overflow: hidden; padding: 42px; }
@@ -367,7 +353,6 @@ p { color: var(--muted); }
   .mosaic-4 .mosaic-decoration { display: none; }
   .app-card { padding: 24px; }
   .card-bottom { flex-wrap: wrap; }
-  .featured-card { gap: 35px; padding: 30px; }
   .studio-layout { gap: 50px; }
   .app-hero { gap: 45px; }
   .app-tagline { font-size: 49px; }
@@ -405,10 +390,6 @@ p { color: var(--muted); }
   .section-space { padding-top: 70px; }
   .section-heading > p { width: 235px; font-size: 12px; }
   .app-grid { grid-template-columns: 1fr 1fr; }
-  .featured-card { gap: 28px; padding: 28px; }
-  .featured-card .product-visual { padding: 12px; }
-  .featured-card .preview-board { padding: 15px; }
-  .featured-card .preview-tiles span { font-size: 8px; }
   .studio-section { margin-top: 70px; padding-block: 60px; }
   .studio-layout { gap: 35px; }
   .studio-art { min-height: 350px; }
@@ -488,12 +469,6 @@ p { color: var(--muted); }
   .app-grid { gap: 14px; }
   .app-card { padding: 23px; }
   .app-card h3 { font-size: 23px; }
-  .featured-card { grid-template-columns: 1fr; gap: 24px; padding: 26px; }
-  .featured-card .product-visual { max-width: 420px; width: 100%; justify-self: center; }
-  .featured-card h3 { font-size: 32px; }
-  .featured-card .vehicle-art { height: 115px; }
-  .featured-card .preview-tiles > span { font-size: 9px; }
-  .featured-card .card-bottom { max-width: none; }
   .card-category { font-size: 8px; }
   .card-top { margin-bottom: 23px; }
   .studio-section { margin-top: 60px; padding-block: 50px; }
@@ -597,11 +572,6 @@ p { color: var(--muted); }
   .card-bottom .text-link { font-size: 12px; }
   .card-bottom > span { font-size: 10px; }
   .card-tags span { font-size: 10px; }
-  .featured-card h3 { font-size: 32px; }
-  .featured-card { padding: 25px; }
-  .featured-card .preview-tiles { gap: 5px; }
-  .featured-card .preview-tiles span { font-size: 8px; padding: 5px; }
-  .featured-card .preview-tiles .icon { width: 10px; height: 10px; }
   .maker-signature .text-link { margin-left: 57px; }
   .contact-panel { padding: 28px; }
   .contact-panel h2 { font-size: 31px; }

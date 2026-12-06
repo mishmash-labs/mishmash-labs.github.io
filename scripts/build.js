@@ -146,21 +146,30 @@ function shirt(number) {
   return `<span class="shirt"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m12 4 8 3 8-3 10 9-7 8-3-3v18H12V18l-3 3-7-8L12 4Z" fill="currentColor"/></svg><b>${number}</b></span>`;
 }
 
-function appCard(app, base, featured = false) {
+function appCard(app, base) {
   const tags = app.comingSoon ? ['Coming soon', app.highlights[0]] : app.highlights.slice(0, 2);
-  return `<article class="app-card ${app.color}${featured ? ' featured-card' : ''}" data-category="${escape(app.category)}">
+  return `<article class="app-card ${app.color}" data-category="${escape(app.category)}">
     <div class="card-content">
-      <div class="card-top">${appImage(app, base)}<span class="card-category">${featured ? 'Fresh from the lab' : escape(app.category)}</span></div>
+      <div class="card-top">${appImage(app, base)}<span class="card-category">${escape(app.category)}</span></div>
       <h3><a href="${base}apps/${app.slug}/index.html">${escape(app.name)} ${icon('external')}</a></h3>
       <p>${escape(app.summary)}</p>
       <div class="card-tags">${tags.map((text) => `<span>${escape(text)}</span>`).join('')}</div>
       <div class="card-bottom"><a class="text-link" href="${base}apps/${app.slug}/index.html">Explore ${escape(app.name)} ${icon('arrow')}</a><span>${app.platforms.join(' + ')}</span></div>
-    </div>${featured ? `\n    ${preview(app, base)}` : ''}
+    </div>
   </article>`;
 }
 
 function homepage() {
   const heroApps = [apps[1], apps[2], apps[5], apps.find((app) => app.slug === 'ascendant-path'), apps[7]];
+  const prioritySlugs = ['ascendant-path', 'vesperwick', 'profpl', 'autofolio'];
+  const catalogApps = [
+    ...prioritySlugs.map((slug) => {
+      const app = apps.find((candidate) => candidate.slug === slug);
+      if (!app) throw new Error(`Homepage app not found: ${slug}`);
+      return app;
+    }),
+    ...apps.filter((app) => !prioritySlugs.includes(app.slug))
+  ];
   const content = `<main id="main">
     <section class="hero container" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -181,7 +190,7 @@ function homepage() {
     <section class="catalog section-space container" id="apps" aria-labelledby="apps-title">
       <div class="section-heading"><div><p class="eyebrow">The app collection</p><h2 id="apps-title">Different interests.<br>Same attention to detail.</h2></div><p>From your morning routine to your next gameweek, there's a little something for everyone.</p></div>
       <div class="catalog-toolbar"><div class="app-filters" role="group" aria-label="Filter apps by category" hidden>${['All apps', 'Everyday tools', 'Lifestyle', 'Games & sport'].map((category, i) => `<button type="button" data-filter="${i === 0 ? 'all' : escape(category)}" aria-pressed="${i === 0}">${escape(category)}</button>`).join('')}</div><p id="filter-status" role="status" aria-live="polite">${apps.length} apps to explore</p></div>
-      <div class="app-grid">${apps.map((app, i) => appCard(app, '', i === 0)).join('')}</div>
+      <div class="app-grid">${catalogApps.map((app) => appCard(app, '')).join('')}</div>
     </section>
     <section class="studio-section section-space" id="about" aria-labelledby="studio-title">
       <div class="container studio-layout">
