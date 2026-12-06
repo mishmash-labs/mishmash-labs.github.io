@@ -112,8 +112,9 @@ your request where we can.
 You can remove local game data by deleting it in the game, clearing the game’s
 storage, or uninstalling the game. You can manage available advertising
 identifier and privacy choices through your device settings and the controls
-provided by Google or your platform. You can manage purchases and request
-refunds through the relevant app store.
+provided by Google or your platform. Where required, use **Ad privacy choices**
+in the game's Settings to review or change your advertising choices. You can
+manage purchases and request refunds through the relevant app store.
 
 Depending on where you live, you may have rights to access, correct, delete,
 or restrict certain personal information, or object to certain processing.
