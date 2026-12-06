@@ -361,5 +361,53 @@
       ["How are saved accounts handled?", "If you choose to save an account, credentials and reusable session information use your device's platform secure storage. You can remove saved accounts in Settings. Never send passwords or authentication tokens in a support message."]
     ],
     "disclaimer": "proFPL is independent and is not affiliated with, endorsed by, or associated with the Premier League or Fantasy Premier League."
+  },
+  {
+    "slug": "vesperwick",
+    "name": "Arcanum: Vesperwick",
+    "subtitle": "Idle Wizard RPG",
+    "category": "Games & sport",
+    "color": "yellow",
+    "theme": {
+      "paper": "#171323",
+      "white": "#211a32",
+      "ink": "#f8f2e8",
+      "muted": "#c0b6ce",
+      "line": "#443653",
+      "accent": "#d2a7ff",
+      "accent-soft": "#38294b",
+      "accent-alt": "#273f46",
+      "accent-ink": "#251b32"
+    },
+    "icon": "vesperwick-icon.png",
+    "policy": "vesperwick_policy.md",
+    "tagline": "Build a life\nof your own magic.",
+    "summary": "Train magical skills, study spells, craft gear, and explore a moonlit world in an idle fantasy wizard RPG.",
+    "description": "Build a magical life one choice at a time. Train skills, learn spells, craft equipment, and explore a moonlit fantasy world in an idle RPG about growing your own wizard.",
+    "platforms": ["Android", "iOS"],
+    "pricing": "Coming soon",
+    "comingSoon": true,
+    "highlights": ["Idle fantasy RPG", "Build your wizard", "No game account"],
+    "facts": [["Genre", "Idle wizard RPG"], ["Progress", "Bank time away"], ["Platforms", "Android + iOS"], ["Release", "Coming soon"]],
+    "features": [
+      ["Choose your magical path", "Train skills, study different schools of magic, and develop your wizard through work, research, and exploration."],
+      ["Prepare a spellbook", "Learn spells, compare their effects, and create loadouts for the challenges ahead."],
+      ["Craft and enchant", "Gather materials, make equipment, brew potions, and choose upgrades that support your next goal."],
+      ["Explore a fantasy world", "Unlock destinations, prepare for encounters, collect loot, and continue your travels when you are ready."],
+      ["Build a home and domain", "Grow your living space with useful upgrades, then develop your domain as new systems open."],
+      ["Keep your wizard's journey", "Bank time away to spend on active gameplay. Create additional wizards without erasing your existing local saves."]
+    ],
+    "steps": [
+      ["Start with a task", "Choose an activity and begin developing your wizard's skills and resources."],
+      ["Shape your build", "Study magic, prepare spells, and craft equipment for the journey ahead."],
+      ["Explore at your pace", "Unlock destinations and spend banked time to accelerate active gameplay."]
+    ],
+    "privacySummary": "Your wizard and progress are saved locally, with no game account or cloud-save service. Google Mobile Ads may process advertising and device information, RevenueCat handles purchase checks, and time-check requests go to network providers. The full policy explains these services and your choices.",
+    "faqs": [
+      ["How does time away work?", "Eligible time away is added to a stored-time reserve up to your current capacity. You can spend it to accelerate active gameplay; adventures and loot do not progress automatically while the app is closed."],
+      ["Can I create more than one wizard?", "Yes. The Wizard's Hall lets you create and switch between additional wizards without forcing you to erase your existing character."],
+      ["Is Arcanum: Vesperwick available yet?", "The game is coming soon for Android and iOS. Store links and availability will be added when release listings are ready."],
+      ["Where is my progress saved?", "Game saves are stored locally on your device. There is no game account or cloud-save service; you can use the game's native save import and export controls."]
+    ]
   }
 ]

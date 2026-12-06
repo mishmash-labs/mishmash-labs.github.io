@@ -14,8 +14,8 @@ const decode = (text) => text.replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => (
 const normalize = (text) => text.replace(/\s+/g, ' ').trim();
 
 test('all apps have a complete static product page and privacy page', () => {
-  assert.equal(apps.length, 8);
-  assert.equal(new Set(apps.map((app) => app.slug)).size, 8);
+  assert.equal(apps.length, 9);
+  assert.equal(new Set(apps.map((app) => app.slug)).size, 9);
   assert.equal(pages.length, 2 + apps.length * 2);
   for (const app of apps) {
     const product = files.get(path.join('apps', app.slug, 'index.html'));
@@ -219,6 +219,21 @@ test('every policy publishes a revision date and a direct privacy contact', () =
   }
 });
 
+test('Vesperwick has a release-ready listing and privacy policy', () => {
+  const app = apps.find(({ slug }) => slug === 'vesperwick');
+  assert.ok(app);
+  assert.equal(app.comingSoon, true);
+  assert.equal(app.googlePlay, undefined);
+  assert.equal(app.appStore, undefined);
+  const policySource = fs.readFileSync(path.join(root, 'privacy_policies', app.policy), 'utf8');
+  assert.match(policySource, /\*\*Publisher:\*\* Mishmash Labs/);
+  assert.match(policySource, /mishmash\.labs@gmail\.com/);
+  assert.match(policySource, /not directed to children\s+under 13/);
+  assert.doesNotMatch(policySource, /\[(?:Developer or legal entity name|privacy contact email)\]/);
+  assert.match(files.get(path.join('apps', app.slug, 'index.html')), /Coming soon/);
+  assert.match(files.get(path.join('privacy', app.slug, 'index.html')), /mishmash\.labs@gmail\.com/);
+});
+
 test('policy renderer handles wrapped lists, hard breaks, links, and safe inline markup', () => {
   const { html } = renderPolicy('# Policy\n\n## Section\n\nFirst  \nsecond.\n\n- **Store:** a wrapped\n  item with `code`, `https://example.com/code`, and <https://example.com/privacy>\n- [Another provider](https://example.com/terms?a=1&b=2)\n\n<script>alert("x")</script>');
   assert.match(html, /First<br>second\./);
@@ -240,7 +255,7 @@ test('catalog categories and privacy directory include every app', () => {
   }
   assert.equal(apps.filter((app) => app.category === 'Everyday tools').length, 3);
   assert.equal(apps.filter((app) => app.category === 'Lifestyle').length, 2);
-  assert.equal(apps.filter((app) => app.category === 'Games & sport').length, 3);
+  assert.equal(apps.filter((app) => app.category === 'Games & sport').length, 4);
   assert.match(home, /role="status" aria-live="polite"/);
   assert.match(home, /class="app-filters"[^>]* hidden/);
 });
