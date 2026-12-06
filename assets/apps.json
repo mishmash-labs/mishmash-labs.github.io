@@ -307,7 +307,7 @@
       ["Return to your journey", "Earn up to one hour of offline progress when your journey is running. Save locally, copy a backup, or import a journey."]
     ],
     "steps": [["Begin at the bottom", "Start your first life and let every unlocked path work together."], ["Shape your journey", "Build skills, find work, and decide how to invest your earnings."], ["Rise again", "Choose when to rebirth and carry a lasting legacy into the next life."]],
-    "privacySummary": "Your journey is saved locally, with no game account required. Google Mobile Ads may process ad, device, interaction, and diagnostic data; RevenueCat processes purchase history for purchases and analytics; Google receives online time-check requests. Backups are not encrypted.",
+    "privacySummary": "Your journey is saved locally, with no game account required. Google Mobile Ads may process ad, device, interaction, and diagnostic data; RevenueCat processes purchase history for purchases and analytics; Google, Cloudflare, and Apple receive online time-check requests. Backups are not encrypted.",
     "faqs": [
       ["Is Ascendant Path available yet?", "Yes. Download Ascendant Path on Google Play or the App Store. See the store listing for current availability and pricing."],
       ["How does progress work?", "Every unlocked job and skill advances automatically at the same time. Rebirth resets current progress while remembered levels help you grow faster."],

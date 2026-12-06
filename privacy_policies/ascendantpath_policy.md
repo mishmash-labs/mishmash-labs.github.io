@@ -66,6 +66,18 @@ settings, SDK configuration, and applicable consent choices. Non-personalized
 or limited ads can still involve data processing. Google documents its data
 handling in its [Google Mobile Ads Play data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure).
 
+Before requesting ads, the game uses Google's User Messaging Platform to check
+whether privacy choices are needed and display the applicable messages. When
+available, **Sanctuary > Ad privacy choices** lets you review those choices.
+These choices are held separately from your journey saves and do not reset
+progress, earned boosts, or purchases. Some choices may limit available ads.
+
+On iPhone and iPad, the game may ask for tracking permission before advertising
+partners can use the device's advertising identifier for personalized ads and
+ad measurement. You can decline and keep playing, and manage tracking permission
+later in iOS Settings. Declining tracking does not by itself turn off all ads
+or all advertising data processing.
+
 The game does not request access to your contacts, camera, microphone, or
 precise GPS location for gameplay.
 
@@ -120,15 +132,21 @@ Provider information:
 ## 4. Online time checks
 
 At startup and when you return to the game, it may contact
-`https://www.google.com/generate_204` to read the response's date and help
-verify elapsed time. The request includes a random value to avoid a cached
+`https://www.google.com/generate_204`, `https://www.cloudflare.com/` and
+`https://www.apple.com/library/test/success.html` in parallel to read a response's
+date and help verify elapsed time. The first usable response is sufficient;
+the game does not wait for all three providers. Each request includes a random value to avoid a cached
 response. It does not include your game save, purchase identifier, or
 restart-session identifier.
 
-As with an ordinary internet connection, Google receives the source IP address
-and connection/request information and may process them under its privacy
-policy. This request is for time verification, not a separate analytics
-service.
+As with an ordinary internet connection, these providers receive the source IP
+address and connection/request information and may process them under their
+privacy policies. These requests are for time verification, not a separate
+analytics service:
+
+- Google: https://policies.google.com/privacy
+- Cloudflare: https://www.cloudflare.com/privacypolicy/
+- Apple: https://www.apple.com/legal/privacy/
 
 Core play can continue without internet. The game uses phone uptime where
 possible; some time away after a phone restart cannot be verified offline and
