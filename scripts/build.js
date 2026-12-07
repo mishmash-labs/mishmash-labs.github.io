@@ -201,7 +201,7 @@ function homepage() {
     </section>
     <section class="container contact-section section-space" id="contact" aria-labelledby="contact-title"><div class="contact-panel lavender"><div><p class="eyebrow">Let's talk</p><h2 id="contact-title">Have a little idea?<br>Let's make it useful.</h2><p>A project, a question, an app that needs a fix, or just a hello.<br>There's a real person on the other end.</p><a class="button button-dark" href="mailto:${email}">${icon('mail')} Say hello by email ${icon('external')}</a><a class="contact-address" href="mailto:${email}">${email}</a></div><div class="contact-shape" aria-hidden="true">${icon('star')}</div></div></section>
   </main>`;
-  return documentPage({ title: 'Mishmash Labs — Good little apps for your everyday', description: 'An independent app studio by Fawad Khan. Discover Autofolio, 5 Prayers, Konvertr, Konvertr Pro, Explore Lahore, Word Sleuth, Ascendant Path, and proFPL.', base: '', route: '/', content });
+  return documentPage({ title: 'Mishmash Labs: Good little apps for your everyday', description: 'An independent app studio by Fawad Khan. Discover Autofolio, 5 Prayers, Konvertr, Konvertr Pro, Explore Lahore, Word Sleuth, Ascendant Path, and proFPL.', base: '', route: '/', content });
 }
 
 function appPage(app) {
@@ -222,7 +222,7 @@ function appPage(app) {
     <section class="container section-space download-section"><div class="download-panel ${app.color}">${appImage(app, base, 80)}<div><p class="eyebrow">A little more ${app.slug === 'word-sleuth' || app.slug === 'profpl' || app.slug === 'ascendant-path' ? 'play' : 'possibility'} in your pocket</p><h2>Make room for ${escape(app.name)}.</h2><p>${escape(app.pricing)}${app.comingSoon ? '.' : '. See the store for current availability and pricing.'}</p>${storeLinks(app)}</div></div>${app.disclaimer ? `<p class="disclaimer">${escape(app.disclaimer)}</p>` : ''}</section>
     <section class="container section-space more-apps"><div class="section-heading"><div><p class="eyebrow">Keep exploring</p><h2>More from the mishmash.</h2></div><a class="text-link" href="${base}index.html#apps">See all apps ${icon('arrow')}</a></div><div class="related-grid">${more.map((candidate) => appCard(candidate, base)).join('')}</div></section>
   </main>`;
-  return documentPage({ title: `${app.name}: ${app.subtitle} — Mishmash Labs`, description: app.summary, base, route: `/apps/${app.slug}/`, content, current: 'apps', image: `assets/${app.icon}`, appTheme: app });
+  return documentPage({ title: `${app.name}: ${app.subtitle} | Mishmash Labs`, description: app.summary, base, route: `/apps/${app.slug}/`, content, current: 'apps', image: `assets/${app.icon}`, appTheme: app });
 }
 
 // The policy sources use headings, paragraphs, flat lists, strong text, code, and links.
@@ -295,7 +295,7 @@ function privacyPage(app, markdown) {
     <div class="container policy-layout"><aside class="policy-sidebar"><nav aria-label="Policy contents"><p class="eyebrow">On this page</p>${policy.headings.filter((heading) => heading.level === 2).map((heading) => `<a href="#${heading.id}">${escape(heading.text)}</a>`).join('')}</nav><div class="policy-help"><strong>Questions about privacy?</strong><a href="mailto:${email}?subject=${encodeURIComponent(`${app.name} privacy question`)}">Contact Mishmash Labs ${icon('external')}</a></div></aside><article class="policy-prose" aria-label="${escape(app.name)} privacy policy">${policy.html}</article></div>
     <div class="container policy-back"><a class="button button-dark" href="${base}apps/${app.slug}/index.html">${icon('back')} Back to ${escape(app.name)}</a><a class="text-link" href="../index.html">All privacy policies ${icon('arrow')}</a></div>
   </main>`;
-  return documentPage({ title: `${app.name} Privacy Policy — Mishmash Labs`, description: `Read the ${app.name} privacy policy, including data storage, third-party services, permissions, and your choices.`, base, route: `/privacy/${app.slug}/`, content, current: 'privacy' });
+  return documentPage({ title: `${app.name} Privacy Policy | Mishmash Labs`, description: `Read the ${app.name} privacy policy, including data storage, third-party services, permissions, and your choices.`, base, route: `/privacy/${app.slug}/`, content, current: 'privacy' });
 }
 
 function privacyIndex() {
@@ -307,7 +307,7 @@ function privacyIndex() {
       <p>This website does not include visitor counters, analytics, advertising, or tracking scripts. Our site code does not set cookies or create visitor identifiers. JavaScript is used only to enhance mobile navigation and app filtering.</p>
       <p>GitHub Pages hosts this website, and fonts load from Google Fonts. These providers receive connection information when serving their resources. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Questions? <a href="mailto:${email}">Contact Mishmash Labs.</a></p>
     </section></main>`;
-  return documentPage({ title: 'App Privacy Policies — Mishmash Labs', description: 'Find the privacy policies for Mishmash Labs apps, including Autofolio, 5 Prayers, Konvertr, Vesperwick, Word Sleuth, Ascendant Path, and proFPL.', base, route: '/privacy/', content, current: 'privacy' });
+  return documentPage({ title: 'App Privacy Policies | Mishmash Labs', description: 'Find the privacy policies for Mishmash Labs apps, including Autofolio, 5 Prayers, Konvertr, Vesperwick, Word Sleuth, Ascendant Path, and proFPL.', base, route: '/privacy/', content, current: 'privacy' });
 }
 
 function generateSite() {
