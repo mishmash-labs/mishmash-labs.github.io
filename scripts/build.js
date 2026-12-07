@@ -160,7 +160,6 @@ function appCard(app, base) {
 }
 
 function homepage() {
-  const heroApps = [apps[1], apps[2], apps[5], apps.find((app) => app.slug === 'ascendant-path'), apps[7]];
   const prioritySlugs = ['ascendant-path', 'vesperwick', 'profpl', 'autofolio'];
   const catalogApps = [
     ...prioritySlugs.map((slug) => {
@@ -179,11 +178,14 @@ function homepage() {
         ${storeLinks({ googlePlay, appStore }, 'hero-actions')}
         <div class="hero-footnote"><span class="tiny-shapes" aria-hidden="true"><i></i><i></i><i></i></span> Small, independent, and made with care.</div>
       </div>
-      <div class="hero-art">
-        <div class="showcase-topline"><span>A QUICK LOOK INSIDE</span><span>${String(heroApps.length).padStart(2, '0')} / ${String(apps.length).padStart(2, '0')}</span></div>
-        <div class="showcase-heading"><p class="showcase-kicker">ONE SMALL STUDIO</p><h2>Many useful<br>little ideas.</h2></div>
-        <nav class="showcase-list" aria-label="Featured apps">${heroApps.map((app, i) => `<a class="showcase-app" href="apps/${app.slug}/index.html"><span class="showcase-icon ${app.color}" aria-hidden="true">${appImage(app, '', 48, true)}</span><span class="showcase-copy"><strong>${escape(app.name)}</strong><span>${escape(app.subtitle)}</span></span><span class="showcase-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${icon('external', 'showcase-arrow')}</a>`).join('')}</nav>
-        <div class="showcase-foot"><span>Different interests, made with care.</span><a href="index.html#apps">See all ${apps.length} apps ${icon('arrow')}</a></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="studio-artwork">
+          <span class="artwork-orbit artwork-orbit-one"></span><span class="artwork-orbit artwork-orbit-two"></span>
+          <span class="artwork-piece artwork-disc mint"></span><span class="artwork-piece artwork-orb peach"></span>
+          <span class="artwork-piece artwork-ribbon yellow"></span><span class="artwork-piece artwork-square blue"></span>
+          ${icon('star', 'artwork-star')}
+          <span class="artwork-center"><img src="assets/brand-mark.svg" alt="" width="88" height="88"></span>
+        </div>
       </div>
     </section>
     <div class="intro-strip"><div class="container"><span>Made for real life</span><span>${icon('star')} A little more useful</span><span>${icon('star')} A little more playful</span><span>${icon('star')} A little more you</span></div></div>

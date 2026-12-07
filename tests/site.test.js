@@ -94,17 +94,14 @@ test('homepage replaces the hero actions with both developer store buttons', () 
   assert.doesNotMatch(home, /Find your next app|Meet the studio|catalog-stores|store-spotlight/);
 });
 
-test('homepage editorial app index highlights five distinct apps', () => {
+test('homepage hero artwork is studio-led and does not repeat the app catalog', () => {
   const home = files.get('index.html');
-  const index = home.match(/<nav class="showcase-list"[^>]*>([\s\S]*?)<\/nav>/);
-  assert.ok(index);
-  const appLinks = [...index[1].matchAll(/href="apps\/([^/]+)\/index\.html"/g)];
-  const slugs = appLinks.map(([, slug]) => slug);
-  assert.equal(slugs.length, 5);
-  assert.equal(new Set(slugs).size, slugs.length);
-  assert.equal(slugs.filter((slug) => slug === 'ascendant-path').length, 1);
-  assert.match(home, /See all 9 apps/);
-  assert.doesNotMatch(home, /app-mosaic|mosaic-tile/);
+  const hero = home.match(/<section class="hero container"[^>]*>([\s\S]*?)<\/section>/);
+  assert.ok(hero);
+  const art = hero[1].match(/<div class="hero-art" aria-hidden="true">([\s\S]*?)<\/div>/);
+  assert.ok(art);
+  assert.match(art[1], /assets\/brand-mark\.svg/);
+  assert.doesNotMatch(art[1], /apps\/[^/]+\/index\.html|showcase-app|app-icon/);
 });
 
 test('homepage catalog uses uniform cards in the requested order', () => {
