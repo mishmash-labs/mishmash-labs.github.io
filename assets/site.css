@@ -77,25 +77,27 @@ p { color: var(--muted); }
 .tiny-shapes i { width: 17px; height: 17px; border: 2px solid var(--paper); border-radius: 50%; background: #b8a0e4; margin-left: -4px; }
 .tiny-shapes i:nth-child(2) { background: #a9ceb5; }
 .tiny-shapes i:nth-child(3) { background: #ebaf92; }
-.hero-art { position: relative; border: 1px solid var(--line); border-radius: 26px; padding: 19px; transform: rotate(2deg); }
-.art-topline { display: flex; justify-content: space-between; align-items: center; font-size: 8px; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 16px; }
-.art-topline > span:last-child { display: flex; gap: 7px; align-items: center; }
-.art-topline .icon { width: 14px; height: 14px; }
-.app-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 170px 170px; gap: 10px; }
-.mosaic-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; border-radius: 17px; padding: 16px 8px; transition: transform 180ms ease; }
-.mosaic-tile:hover { transform: rotate(-4deg) scale(1.025); }
-.mosaic-tile .app-icon { width: 62px; height: 62px; border-radius: 16px; }
-.mosaic-tile > span:not(.mosaic-decoration) { font-size: 10px; font-weight: 650; text-align: center; }
-.mosaic-decoration { font-size: 9px; color: var(--muted); }
-.mosaic-1 { grid-column: span 2; flex-direction: row; justify-content: flex-start; padding: 25px; flex-wrap: wrap; column-gap: 16px; }
-.mosaic-1 > span:not(.mosaic-decoration) { font-size: 22px; letter-spacing: -0.04em; }
-.mosaic-1 .mosaic-decoration { position: absolute; left: 103px; bottom: 39px; }
-.mosaic-2, .mosaic-3, .mosaic-4 { grid-row: 2; }
-.mosaic-4 { grid-column: 3; }
-.art-bottomline { display: flex; align-items: center; gap: 7px; font-size: 9px; margin-top: 10px; color: var(--muted); }
-.art-bottomline .status-dot { width: 5px; height: 5px; }
-.art-spark { position: absolute; right: -23px; top: -26px; transform: rotate(7deg); }
-.art-spark .icon { width: 58px; height: 58px; fill: var(--yellow); stroke-width: 1; }
+.hero-art { border: 1px solid var(--line); border-radius: 24px; padding: 26px; background: #fffefa; }
+.showcase-topline { display: flex; justify-content: space-between; align-items: center; padding-bottom: 13px; border-bottom: 1px solid var(--line); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; }
+.showcase-topline > span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+.showcase-heading { margin-top: 23px; }
+.showcase-kicker { font-size: 9px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+.showcase-heading h2 { margin-top: 8px; font-size: clamp(29px, 3.2vw, 39px); font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; }
+.showcase-list { margin-top: 21px; }
+.showcase-app { display: grid; grid-template-columns: 44px minmax(0, 1fr) 24px 18px; align-items: center; gap: 13px; min-height: 62px; padding: 8px 10px; border-bottom: 1px solid var(--line); border-radius: 10px; transition: background 160ms ease, transform 160ms ease; }
+.showcase-app:hover { background: var(--paper); transform: translateX(3px); }
+.showcase-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; }
+.showcase-icon .app-icon { width: 34px; height: 34px; border-radius: 9px; }
+.showcase-copy { display: flex; flex-direction: column; line-height: 1.35; }
+.showcase-copy strong { font-size: 13px; font-weight: 650; }
+.showcase-copy > span { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.showcase-index { color: #858b83; font-size: 9px; font-variant-numeric: tabular-nums; text-align: right; }
+.showcase-arrow { width: 16px; height: 16px; color: var(--muted); transition: transform 160ms ease; }
+.showcase-app:hover .showcase-arrow { transform: translate(2px, -2px); }
+.showcase-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 17px; color: var(--muted); font-size: 10px; }
+.showcase-foot a { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 650; white-space: nowrap; }
+.showcase-foot .icon { width: 15px; height: 15px; transition: transform 160ms ease; }
+.showcase-foot a:hover .icon { transform: translateX(3px); }
 .intro-strip { border-block: 1px solid var(--line); padding-block: 23px; }
 .intro-strip .container { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .intro-strip span { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; }
@@ -345,12 +347,8 @@ p { color: var(--muted); }
   .hero { gap: 40px; }
   .hero h1 { font-size: 60px; }
   .hero-actions { flex-wrap: wrap; }
-  .app-mosaic { grid-template-rows: 145px 145px; }
-  .mosaic-tile .app-icon { width: 50px; height: 50px; border-radius: 13px; }
-  .mosaic-1 { padding: 18px; }
-  .mosaic-1 > span:not(.mosaic-decoration) { font-size: 18px; }
-  .mosaic-1 .mosaic-decoration { left: 84px; bottom: 33px; }
-  .mosaic-4 .mosaic-decoration { display: none; }
+  .hero-art { padding: 22px; }
+  .showcase-app { gap: 10px; }
   .app-card { padding: 24px; }
   .card-bottom { flex-wrap: wrap; }
   .studio-layout { gap: 50px; }
@@ -372,18 +370,9 @@ p { color: var(--muted); }
   .hero h1 { font-size: 50px; }
   .hero-copy > .eyebrow { font-size: 8px; }
   .hero-description { font-size: 12px; }
-  .hero-art { padding: 14px; }
-  .art-topline { font-size: 6px; }
-  .art-bottomline { font-size: 7px; }
-  .app-mosaic { gap: 8px; grid-template-rows: 135px 135px; }
-  .mosaic-tile { padding: 12px 5px; gap: 12px; }
-  .mosaic-tile > span:not(.mosaic-decoration) { font-size: 8px; }
-  .mosaic-1 { padding: 15px; gap: 10px; }
-  .mosaic-1 > span:not(.mosaic-decoration) { font-size: 16px; }
-  .mosaic-1 .mosaic-decoration { left: 77px; bottom: 28px; font-size: 8px; }
-  .mosaic-tile .app-icon { width: 45px; height: 45px; border-radius: 12px; }
-  .art-spark { right: -10px; top: -18px; }
-  .art-spark .icon { width: 40px; height: 40px; }
+  .hero-art { padding: 18px; }
+  .showcase-heading h2 { font-size: 32px; }
+  .showcase-app { min-height: 58px; }
   .intro-strip .container { gap: 10px; }
   .intro-strip span { font-size: 10px; gap: 7px; }
   .intro-strip span:first-child { font-size: 8px; }
@@ -446,15 +435,7 @@ p { color: var(--muted); }
   .hero-actions { margin-top: 25px; }
   .hero-footnote { margin-top: 23px; }
   .highlight .icon { width: 35px; height: 35px; }
-  .hero-art { max-width: 480px; width: calc(100% - 10px); justify-self: center; padding: 17px; transform: rotate(1deg); }
-  .art-topline { font-size: 8px; }
-  .app-mosaic { grid-template-rows: 150px 150px; gap: 9px; }
-  .mosaic-tile .app-icon { width: 58px; height: 58px; border-radius: 15px; }
-  .mosaic-tile > span:not(.mosaic-decoration) { font-size: 9px; }
-  .mosaic-1 { padding: 22px; }
-  .mosaic-1 > span:not(.mosaic-decoration) { font-size: 20px; }
-  .mosaic-1 .mosaic-decoration { left: 92px; bottom: 32px; }
-  .art-bottomline { font-size: 8px; }
+  .hero-art { max-width: 480px; width: calc(100% - 10px); justify-self: center; padding: 22px; }
   .intro-strip { padding-block: 17px; }
   .intro-strip .container { flex-wrap: wrap; justify-content: center; gap: 13px 22px; }
   .intro-strip span { font-size: 10px; }
@@ -550,14 +531,13 @@ p { color: var(--muted); }
   .hero-actions .store-button > .icon:first-child { width: 22px; height: 22px; }
   .hero-actions .apple-mark { width: 22px; }
   .hero-actions .store-button > .icon:last-child { display: none; }
-  .app-mosaic { grid-template-rows: 135px 135px; }
-  .mosaic-tile .app-icon { width: 48px; height: 48px; border-radius: 12px; }
-  .mosaic-1 { padding: 15px; }
-  .mosaic-1 > span:not(.mosaic-decoration) { font-size: 18px; }
-  .mosaic-1 .mosaic-decoration { left: 73px; bottom: 28px; }
-  .art-topline { font-size: 6px; }
-  .art-topline .icon { width: 12px; height: 12px; }
-  .art-bottomline { font-size: 7px; }
+  .hero-art { padding: 18px; }
+  .showcase-heading h2 { font-size: 30px; }
+  .showcase-app { grid-template-columns: 40px minmax(0, 1fr) 18px; gap: 10px; padding-inline: 7px; }
+  .showcase-icon { width: 40px; height: 40px; border-radius: 11px; }
+  .showcase-icon .app-icon { width: 31px; height: 31px; }
+  .showcase-index { display: none; }
+  .showcase-foot { font-size: 9px; }
   .intro-strip .container { gap: 12px; }
   .intro-strip span { font-size: 9px; gap: 5px; }
   .intro-strip .icon { width: 14px; height: 14px; }

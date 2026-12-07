@@ -179,11 +179,11 @@ function homepage() {
         ${storeLinks({ googlePlay, appStore }, 'hero-actions')}
         <div class="hero-footnote"><span class="tiny-shapes" aria-hidden="true"><i></i><i></i><i></i></span> Small, independent, and made with care.</div>
       </div>
-      <div class="hero-art" aria-label="A mix of Mishmash Labs apps">
-        <div class="art-topline"><span>A LITTLE MIX</span><span>A LOT OF POSSIBILITY ${icon('star')}</span></div>
-        <div class="app-mosaic">${heroApps.map((app, i) => `<a class="mosaic-tile ${app.color} mosaic-${i}" href="apps/${app.slug}/index.html" aria-label="Explore ${escape(app.name)}">${appImage(app, '', 76, true)}<span>${escape(app.name)}</span>${i === 1 ? '<span class="mosaic-decoration" aria-hidden="true">cm &harr; in</span>' : ''}${i === 4 ? '<span class="mosaic-decoration" aria-hidden="true">Your next big call.</span>' : ''}</a>`).join('')}</div>
-        <div class="art-bottomline"><span class="status-dot"></span><span>Different ideas. The same thoughtful approach.</span></div>
-        <span class="art-spark" aria-hidden="true">${icon('star')}</span>
+      <div class="hero-art">
+        <div class="showcase-topline"><span>A QUICK LOOK INSIDE</span><span>${String(heroApps.length).padStart(2, '0')} / ${String(apps.length).padStart(2, '0')}</span></div>
+        <div class="showcase-heading"><p class="showcase-kicker">ONE SMALL STUDIO</p><h2>Many useful<br>little ideas.</h2></div>
+        <nav class="showcase-list" aria-label="Featured apps">${heroApps.map((app, i) => `<a class="showcase-app" href="apps/${app.slug}/index.html"><span class="showcase-icon ${app.color}" aria-hidden="true">${appImage(app, '', 48, true)}</span><span class="showcase-copy"><strong>${escape(app.name)}</strong><span>${escape(app.subtitle)}</span></span><span class="showcase-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${icon('external', 'showcase-arrow')}</a>`).join('')}</nav>
+        <div class="showcase-foot"><span>Different interests, made with care.</span><a href="index.html#apps">See all ${apps.length} apps ${icon('arrow')}</a></div>
       </div>
     </section>
     <div class="intro-strip"><div class="container"><span>Made for real life</span><span>${icon('star')} A little more useful</span><span>${icon('star')} A little more playful</span><span>${icon('star')} A little more you</span></div></div>
